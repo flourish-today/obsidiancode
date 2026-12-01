@@ -163,7 +163,7 @@ index dbf7ab55..001f6963 100644
 +// ObsidianCode: its own icon (overlay/apps/mobile/assets/obsidiancode).
 +export const T3_CODE_BRAND_MARK_SOURCE = require("../../assets/obsidiancode/icon.png");
 diff --git a/apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx b/apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx
-index 533c71b5..ecdcc210 100644
+index d1dab03a..b0a80400 100644
 --- a/apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx
 +++ b/apps/mobile/src/features/connection/ConnectionsNewRouteScreen.tsx
 @@ -29,6 +29,7 @@ import { useRemoteConnections } from "../../state/use-remote-environment-registr
@@ -171,10 +171,10 @@ index 533c71b5..ecdcc210 100644
  import { hasCloudPublicConfig } from "../cloud/publicConfig";
  import { CloudEnvironmentRows } from "./CloudEnvironmentRows";
 +import { TailscaleCard } from "./TailscaleCard";
- import { autoConnectReport, devAutoConnectAttemptAtom } from "./devAutoConnect";
- import { splitEnvironmentSections } from "./environmentSections";
- import { leaveSettingsPage } from "../settings/settings-navigation";
-@@ -217,17 +218,11 @@ function PairingForm({
+ import {
+   autoConnectReport,
+   devAutoConnectAttemptAtom,
+@@ -233,17 +234,11 @@ function PairingForm({
          }}
        >
          <View collapsable={false} className="gap-6.5">
@@ -215,18 +215,19 @@ diff --git a/apps/mobile/src/features/settings/SettingsRouteScreen.tsx b/apps/mo
    );
  }
 diff --git a/apps/mobile/src/components/ComposerAttachmentStrip.tsx b/apps/mobile/src/components/ComposerAttachmentStrip.tsx
+index 95a2d928..284105b8 100644
 --- a/apps/mobile/src/components/ComposerAttachmentStrip.tsx
 +++ b/apps/mobile/src/components/ComposerAttachmentStrip.tsx
-@@ -6,7 +6,7 @@
+@@ -7,7 +7,7 @@ import { videoMimeType } from "@t3tools/shared/video";
  import { useAtomValue } from "@effect/atom-react";
  import { AsyncResult, Atom } from "effect/reactivity";
  import { Paths } from "expo-file-system";
 -import { Image, Pressable, ScrollView, View } from "react-native";
 +import { Alert, Image, Pressable, ScrollView, View } from "react-native";
-
+ 
  import { AppText as Text } from "./ui/AppText";
- import { MaterializedPreviewKey, materializedPreviewAtom } from "../lib/composerImagePreview";
-@@ -73,10 +73,17 @@
+ import { AppActivityIndicator } from "./ui/AppActivityIndicator";
+@@ -89,10 +89,17 @@ export function ComposerAttachmentThumbnail(props: ComposerAttachmentThumbnailPr
            }
            accessibilityHint={upload.status === "failed" ? upload.reason : undefined}
            disabled={upload.status !== "failed"}
